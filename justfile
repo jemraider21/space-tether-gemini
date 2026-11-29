@@ -50,3 +50,23 @@ install: build-release
     @echo "Enable services with:"
     @echo "  systemctl --user daemon-reload"
     @echo "  systemctl --user enable --now space-tether-usage.timer space-tether-crash.service"
+
+# Uninstall Space Tether binaries, desktop entries, AppStream metainfo, shared skills, and systemd units
+uninstall:
+    -systemctl --user disable --now space-tether-usage.timer space-tether-crash.service 2>/dev/null
+    rm -f {{systemd_user_dir}}/space-tether-usage.service
+    rm -f {{systemd_user_dir}}/space-tether-usage.timer
+    rm -f {{systemd_user_dir}}/space-tether-crash.service
+    -systemctl --user daemon-reload 2>/dev/null
+    rm -f {{bindir}}/tether
+    rm -f {{bindir}}/space-tether-app
+    rm -f {{bindir}}/space-tether-applet
+    rm -f {{bindir}}/space-tether-watch
+    rm -f {{bindir}}/space-tether-crash
+    rm -f {{apps_dir}}/io.github.jemraider21.SpaceTether.desktop
+    rm -f {{apps_dir}}/io.github.jemraider21.SpaceTether.Applet.desktop
+    rm -f {{apps_dir}}/io.github.jemraider21.SpaceTether.Watch.desktop
+    rm -f {{metainfo_dir}}/io.github.jemraider21.SpaceTether.metainfo.xml
+    rm -f {{metainfo_dir}}/io.github.jemraider21.SpaceTether.Applets.metainfo.xml
+    rm -rf {{skills_share_dir}}
+    @echo "Uninstalled Space Tether. User config, cache, and keyring secrets were preserved."

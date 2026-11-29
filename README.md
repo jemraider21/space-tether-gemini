@@ -50,6 +50,55 @@ systemctl --user daemon-reload
 systemctl --user enable --now space-tether-usage.timer space-tether-crash.service
 ```
 
+## Uninstalling
+
+First, remove **Space Tether Agents** and **Space Tether Watch** from your COSMIC panel (**COSMIC Settings → Desktop → Panel → Configure panel applets**).
+
+### Quick Uninstall (`just`)
+
+```bash
+just uninstall
+```
+
+### Manual Uninstall
+
+```bash
+# 1. Stop, disable, and remove systemd user units
+systemctl --user disable --now space-tether-usage.timer space-tether-crash.service
+rm -f ~/.config/systemd/user/space-tether-usage.service \
+      ~/.config/systemd/user/space-tether-usage.timer \
+      ~/.config/systemd/user/space-tether-crash.service
+systemctl --user daemon-reload
+
+# 2. Remove binaries, desktop entries, AppStream metainfo, and installed skills
+rm -f ~/.local/bin/tether \
+      ~/.local/bin/space-tether-app \
+      ~/.local/bin/space-tether-applet \
+      ~/.local/bin/space-tether-watch \
+      ~/.local/bin/space-tether-crash
+rm -f ~/.local/share/applications/io.github.jemraider21.SpaceTether*.desktop
+rm -f ~/.local/share/metainfo/io.github.jemraider21.SpaceTether*.metainfo.xml
+rm -rf ~/.local/share/space-tether/skills
+```
+
+### Optional: Purge User Config, Cache, Skill Symlinks & Secrets
+
+```bash
+# Delete any API keys stored in GNOME Keyring / KWallet (run before removing `tether`)
+tether secret delete gemini
+
+# Remove RON config, generated TUI themes, cache, and local Git sync repository
+rm -rf ~/.config/cosmic/io.github.jemraider21.SpaceTether \
+       ~/.config/space-tether \
+       ~/.cache/space-tether \
+       ~/.local/share/space-tether
+
+# Remove harness skill symlinks created by `tether skills sync`
+rm -f ~/.claude/skills/{cosmic-config-ron,diagnose-crash,libcosmic-applet-dev} \
+      ~/.codex/skills/{cosmic-config-ron,diagnose-crash,libcosmic-applet-dev} \
+      ~/.config/opencode/skills/{cosmic-config-ron,diagnose-crash,libcosmic-applet-dev}
+```
+
 ## Implementation Status
 
 - **Phase 1 — Foundation:** `space-tether-common` & `tether` CLI (`space-tether-core`) — validated COSMIC RON config with snapshot backups, `CommandRunner` trait (native + `flatpak-spawn --host`), `oo7` Secret Service integration, `TerminalProfile` & `GuardrailPolicy`, Git multi-machine sync, hardware-aware model defaults, and local/cloud discovery.
