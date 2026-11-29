@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Space Tether
+Comment=AI coding agent hub, quota analytics, crash diagnosis, and multi-provider settings
+Exec=space-tether-app
+Icon=utilities-terminal
+Terminal=false
+Categories=Development;Utility;
+Keywords=AI;Agent;Claude;Codex;Gemini;Ollama;COSMIC;
+StartupNotify=true
+StartupWMClass=io.github.jemraider21.SpaceTether

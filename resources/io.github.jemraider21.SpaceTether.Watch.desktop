@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Space Tether Watch
+Comment=Blocked AI coding agent session indicator panel applet
+Exec=space-tether-watch
+Icon=dialog-warning-symbolic
+Terminal=false
+Categories=Development;Utility;
+NoDisplay=true
+X-CosmicApplet=true
+X-CosmicHoverPopup=Auto

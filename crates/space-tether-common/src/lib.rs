@@ -1,6 +1,7 @@
 pub mod config;
 pub mod hardware;
 pub mod ipc;
+pub mod launcher;
 pub mod paths;
 pub mod providers;
 pub mod registry;
@@ -8,6 +9,7 @@ pub mod runner;
 pub mod secrets;
 pub mod skills;
 pub mod sync;
+pub mod theme_sync;
 pub mod usage;
 
 pub use config::{
@@ -15,7 +17,7 @@ pub use config::{
     ProviderAdapterKind, ProviderConfig, SpaceTetherConfig, TerminalProfile,
 };
 pub use hardware::{HardwareProfile, ModelRecommendation, RecommendationTier};
-pub use ipc::{CrashEvent, SessionStatus, WatchEvent};
+pub use ipc::{ActiveSessionsSnapshot, CrashEvent, CrashHistory, SessionStatus, WatchEvent};
 pub use providers::{DiscoveredModel, ProviderPromptRequest};
 pub use registry::{InstallMethod, ToolCategory, ToolDescriptor, ToolDetection};
 pub use runner::{
@@ -23,6 +25,7 @@ pub use runner::{
     default_runner,
 };
 pub use secrets::SecretStore;
+pub use theme_sync::CosmicAccentPalette;
 pub use usage::{DailyTokenBurn, HostUsageRecord, ProviderUsage, UsageSnapshot};
 
 /// Display name for Space Tether.

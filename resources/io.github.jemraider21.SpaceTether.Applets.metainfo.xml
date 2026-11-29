@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.jemraider21.SpaceTether.Applet</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Space Tether Panel Applets</name>
+  <summary>Wayland panel applets for AI coding agent quotas, quick launch, and blocked-session alerts</summary>
+  <description>
+    <p>
+      Includes the Space Tether Agents quota/launcher panel applet and the Space Tether Watch
+      blocked-session badge applet built natively with libcosmic.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.jemraider21.SpaceTether.Applet.desktop</launchable>
+  <url type="homepage">https://github.com/jemraider21/space-tether-gemini</url>
+  <provides>
+    <id>com.system76.CosmicApplet</id>
+    <binary>space-tether-applet</binary>
+    <binary>space-tether-watch</binary>
+  </provides>
+  <categories>
+    <category>Development</category>
+    <category>Utility</category>
+  </categories>
+</component>

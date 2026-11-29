@@ -1,24 +1,28 @@
-use clap::Parser;
-use space_tether_common::{APP_ID, SpaceTetherConfig};
+mod app;
+mod views;
 
-/// Space Tether desktop hub and settings application (Phase 3 libcosmic UI scaffold).
+use clap::Parser;
+use cosmic::app::Settings;
+use cosmic::iced::Size;
+use tracing_subscriber::EnvFilter;
+
+/// Space Tether desktop hub and settings application.
 #[derive(Debug, Parser)]
 #[command(name = "space-tether-app", version, about)]
 struct Args {
-    /// Open directly to a specific settings page (overview, agents, skills, crash, chat).
+    /// Open directly to a specific page (overview, agents, skills, crash, chat).
     #[arg(long)]
     page: Option<String>,
 }
 
-fn main() -> anyhow::Result<()> {
+fn main() -> cosmic::iced::Result {
+    tracing_subscriber::fmt()
+        .with_env_filter(EnvFilter::from_default_env())
+        .with_target(false)
+        .init();
+
     let args = Args::parse();
-    let config = SpaceTetherConfig::load_or_default()?;
-    println!(
-        "Space Tether Desktop Hub ({APP_ID}) — Phase 3 libcosmic UI placeholder\n\
-         Requested page: {}\n\
-         Default agent: {}",
-        args.page.as_deref().unwrap_or("overview"),
-        config.default_agent
-    );
-    Ok(())
+    let initial_page = app::Page::from_cli_arg(args.page.as_deref());
+    let settings = Settings::default().size(Size::new(1080.0, 760.0));
+    cosmic::app::run::<app::SpaceTetherApp>(settings, app::Flags { initial_page })
 }

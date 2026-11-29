@@ -22,6 +22,9 @@ async-trait = "0.1"
 chrono = { version = "0.4", features = ["serde"] }
 clap = { version = "4", features = ["derive", "env"] }
 dirs = "5"
+futures-util = "0.3"
+libcosmic = { git = "https://github.com/pop-os/libcosmic.git", default-features = false, features = ["dbus-config", "tokio", "winit", "wgpu", "wayland"] }
+notify = "7"
 oo7 = { version = "0.4", default-features = false, features = ["tokio", "native_crypto"] }
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
 ron = "0.8"
@@ -31,4 +34,5 @@ tempfile = "3"
 tokio = { version = "1", features = ["full"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+zbus = "5"
 space-tether-common = { path = "crates/space-tether-common" }

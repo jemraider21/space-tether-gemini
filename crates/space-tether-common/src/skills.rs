@@ -13,6 +13,96 @@ pub struct SkillSyncReport {
     pub linked_targets: Vec<PathBuf>,
 }
 
+/// Per-skill inspection state displayed in `space-tether-app` Skills & Theming tab.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SkillInfo {
+    pub name: String,
+    pub description: String,
+    pub source_path: PathBuf,
+    pub enabled: bool,
+    pub linked_harnesses: Vec<String>,
+}
+
+/// Lists all skills found in `source_dir` along with which harnesses currently symlink them.
+pub fn list_skills_status(source_dir: &Path, target_dirs: &[PathBuf]) -> Result<Vec<SkillInfo>> {
+    if !source_dir.is_dir() {
+        return Ok(Vec::new());
+    }
+    let canonical_source = fs::canonicalize(source_dir)?;
+    let harness_names = ["Claude", "Codex", "OpenCode"];
+
+    let mut entries = Vec::new();
+    for entry in fs::read_dir(&canonical_source)? {
+        let entry = entry?;
+        let path = entry.path();
+        if !path.is_dir() || !path.join("SKILL.md").is_file() {
+            continue;
+        }
+        let Some(name) = path.file_name().and_then(|n| n.to_str()) else {
+            continue;
+        };
+        let description = extract_skill_description(&path.join("SKILL.md"))
+            .unwrap_or_else(|| "Portable Space Tether agent skill".to_string());
+
+        let mut linked_harnesses = Vec::new();
+        for (idx, root) in target_dirs.iter().enumerate() {
+            if root.join(name).exists() {
+                let label = harness_names.get(idx).copied().unwrap_or("Harness");
+                linked_harnesses.push(label.to_string());
+            }
+        }
+
+        entries.push(SkillInfo {
+            name: name.to_string(),
+            description,
+            source_path: path,
+            enabled: !linked_harnesses.is_empty(),
+            linked_harnesses,
+        });
+    }
+    entries.sort_by(|a, b| a.name.cmp(&b.name));
+    Ok(entries)
+}
+
+/// Toggles a single portable skill symlink across all target harness directories.
+pub fn set_skill_enabled(
+    skill_source_path: &Path,
+    target_dirs: &[PathBuf],
+    enabled: bool,
+) -> Result<()> {
+    let canonical = fs::canonicalize(skill_source_path)?;
+    let name = canonical
+        .file_name()
+        .and_then(|n| n.to_str())
+        .context("invalid skill directory name")?;
+
+    for target_root in target_dirs {
+        let link_path = target_root.join(name);
+        if enabled {
+            fs::create_dir_all(target_root)?;
+            ensure_symlink(&canonical, &link_path)?;
+        } else if let Ok(meta) = fs::symlink_metadata(&link_path)
+            && meta.file_type().is_symlink()
+        {
+            fs::remove_file(&link_path)?;
+        }
+    }
+    Ok(())
+}
+
+fn extract_skill_description(skill_md: &Path) -> Option<String> {
+    let raw = fs::read_to_string(skill_md).ok()?;
+    for line in raw.lines() {
+        if let Some(rest) = line.strip_prefix("description:") {
+            let trimmed = rest.trim().trim_matches('"').trim_matches('\'');
+            if !trimmed.is_empty() {
+                return Some(trimmed.to_string());
+            }
+        }
+    }
+    None
+}
+
 /// Returns the default target harness skill directories for Claude Code, Codex, and OpenCode.
 pub fn default_harness_skill_dirs() -> Result<Vec<PathBuf>> {
     let home = paths::home_dir()?;

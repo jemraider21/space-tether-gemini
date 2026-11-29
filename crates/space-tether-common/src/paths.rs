@@ -34,6 +34,42 @@ pub fn models_cache_file() -> Result<PathBuf> {
     Ok(cache_dir()?.join("models.json"))
 }
 
+/// Returns the persisted crash history file (`$XDG_CACHE_HOME/space-tether/crashes.json`).
+pub fn crashes_history_file() -> Result<PathBuf> {
+    Ok(cache_dir()?.join("crashes.json"))
+}
+
+/// Returns the live agent sessions snapshot file (`$XDG_CACHE_HOME/space-tether/sessions.json`).
+pub fn sessions_state_file() -> Result<PathBuf> {
+    Ok(cache_dir()?.join("sessions.json"))
+}
+
+/// Returns the COSMIC theme directory for Dark or Light mode.
+pub fn cosmic_theme_dir(dark: bool) -> Result<PathBuf> {
+    let base = dirs::config_dir().context("unable to determine XDG config directory")?;
+    let name = if dark {
+        "com.system76.CosmicTheme.Dark"
+    } else {
+        "com.system76.CosmicTheme.Light"
+    };
+    Ok(base.join("cosmic").join(name).join("v1"))
+}
+
+/// Returns the COSMIC theme mode directory (`~/.config/cosmic/com.system76.CosmicTheme.Mode/v1/`).
+pub fn cosmic_theme_mode_dir() -> Result<PathBuf> {
+    let base = dirs::config_dir().context("unable to determine XDG config directory")?;
+    Ok(base
+        .join("cosmic")
+        .join("com.system76.CosmicTheme.Mode")
+        .join("v1"))
+}
+
+/// Returns the output directory for generated TUI color palettes (`$XDG_CONFIG_HOME/space-tether/themes/`).
+pub fn tui_theme_output_dir() -> Result<PathBuf> {
+    let base = dirs::config_dir().context("unable to determine XDG config directory")?;
+    Ok(base.join("space-tether").join("themes"))
+}
+
 /// Returns the default Git-based multi-machine sync directory (`~/.local/share/space-tether/sync/`).
 pub fn default_sync_dir() -> Result<PathBuf> {
     let base = dirs::data_local_dir().context("unable to determine XDG data directory")?;

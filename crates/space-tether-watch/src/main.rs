@@ -1,11 +1,12 @@
-use space_tether_common::{APP_ID, paths};
+mod watch;
 
-fn main() -> anyhow::Result<()> {
-    let sock = paths::watch_socket_path()?;
-    println!(
-        "Space Tether Watch Applet ({APP_ID}) — Phase 4 libcosmic applet placeholder\n\
-         IPC socket: {}",
-        sock.display()
-    );
-    Ok(())
+use tracing_subscriber::EnvFilter;
+
+fn main() -> cosmic::iced::Result {
+    tracing_subscriber::fmt()
+        .with_env_filter(EnvFilter::from_default_env())
+        .with_target(false)
+        .init();
+
+    cosmic::applet::run::<watch::SpaceTetherWatchApplet>(())
 }

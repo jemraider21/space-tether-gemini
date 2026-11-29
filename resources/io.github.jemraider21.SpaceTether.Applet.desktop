@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Space Tether Agents
+Comment=Quick launcher and token quota panel applet for AI coding agents
+Exec=space-tether-applet
+Icon=utilities-terminal-symbolic
+Terminal=false
+Categories=Development;Utility;
+NoDisplay=true
+X-CosmicApplet=true
+X-CosmicHoverPopup=Auto
