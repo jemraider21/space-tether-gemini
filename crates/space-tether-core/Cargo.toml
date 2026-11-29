@@ -1,0 +1,24 @@
+[package]
+name = "space-tether-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Space Tether CLI binary (`tether`) for launching agents, prompting, usage polling, and syncing"
+
+[[bin]]
+name = "tether"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+chrono.workspace = true
+clap.workspace = true
+ron.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+space-tether-common.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

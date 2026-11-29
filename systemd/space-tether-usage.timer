@@ -1,0 +1,11 @@
+[Unit]
+Description=Poll AI agent usage and quota every 15 minutes for Space Tether
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=15min
+Persistent=true
+Unit=space-tether-usage.service
+
+[Install]
+WantedBy=timers.target

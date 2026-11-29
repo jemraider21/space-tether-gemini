@@ -1,0 +1,34 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/space-tether-common",
+    "crates/space-tether-core",
+    "crates/space-tether-app",
+    "crates/space-tether-applet",
+    "crates/space-tether-watch",
+    "crates/space-tether-crash",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/jemraider21/space-tether-gemini"
+authors = ["jemraider21"]
+
+[workspace.dependencies]
+anyhow = "1"
+async-trait = "0.1"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive", "env"] }
+dirs = "5"
+oo7 = { version = "0.4", default-features = false, features = ["tokio", "native_crypto"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+ron = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+space-tether-common = { path = "crates/space-tether-common" }

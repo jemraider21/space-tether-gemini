@@ -1,0 +1,13 @@
+[package]
+name = "space-tether-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Space Tether COSMIC desktop hub and settings application (Phase 3)"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+space-tether-common.workspace = true

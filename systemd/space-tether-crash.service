@@ -1,0 +1,13 @@
+[Unit]
+Description=Space Tether Headless Coredump Watcher Daemon
+Documentation=https://github.com/jemraider21/space-tether-gemini
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/space-tether-crash
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=graphical-session.target

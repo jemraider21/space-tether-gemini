@@ -1,0 +1,9 @@
+[Unit]
+Description=Space Tether Usage & Quota Sync
+Documentation=https://github.com/jemraider21/space-tether-gemini
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/tether usage-sync
+Nice=10
+IOSchedulingClass=idle

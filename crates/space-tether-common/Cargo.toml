@@ -1,0 +1,21 @@
+[package]
+name = "space-tether-common"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Shared configuration, IPC contracts, provider adapters, secrets, and tool registry for Space Tether"
+
+[dependencies]
+anyhow.workspace = true
+async-trait.workspace = true
+chrono.workspace = true
+dirs.workspace = true
+oo7.workspace = true
+reqwest.workspace = true
+ron.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+tokio.workspace = true

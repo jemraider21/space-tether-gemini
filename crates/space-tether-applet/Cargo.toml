@@ -1,0 +1,12 @@
+[package]
+name = "space-tether-applet"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Space Tether COSMIC panel applet for quota tracking and quick launching (Phase 2)"
+
+[dependencies]
+anyhow.workspace = true
+space-tether-common.workspace = true

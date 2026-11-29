@@ -1,0 +1,12 @@
+[package]
+name = "space-tether-watch"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Space Tether COSMIC panel applet for blocked agent session badges (Phase 4)"
+
+[dependencies]
+anyhow.workspace = true
+space-tether-common.workspace = true
